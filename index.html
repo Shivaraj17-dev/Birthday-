@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fireworks canvas lives behind all content -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="background-overlay"></div>
+
+    <main class="app-shell">
+      <div class="balloons-layer">
+        <div class="balloon balloon-1"></div>
+        <div class="balloon balloon-2"></div>
+        <div class="balloon balloon-3"></div>
+        <div class="balloon balloon-4"></div>
+        <div class="balloon balloon-5"></div>
+      </div>
+
+      <section class="card">
+        <header class="app-header">
+          <h1 class="app-title">Birthday Surprise</h1>
+          <p class="app-subtitle">A little interactive celebration just for you</p>
+        </header>
+
+        <div class="screens-wrapper">
+          <!-- Screen 1: Welcome -->
+          <section class="screen screen-active" data-screen="0">
+            <div class="screen-inner">
+              <p id="typing-text" class="typing-text"></p>
+              <p class="screen-description">
+                Swipe or tap below to start your birthday surprise journey.
+              </p>
+              <button id="start-btn" class="primary-btn">
+                Start the Surprise
+              </button>
+            </div>
+          </section>
+
+          <!-- Screen 2: 3D Birthday Cake -->
+          <section class="screen" data-screen="1">
+            <div class="screen-inner">
+              <h2 class="screen-title">Make a Wish with the Cake</h2>
+              <div class="cake-scene">
+                <div class="cake">
+                  <div class="cake-layer layer-bottom"></div>
+                  <div class="cake-layer layer-middle"></div>
+                  <div class="cake-layer layer-top"></div>
+                  <div class="cake-plate"></div>
+
+                  <div class="candles">
+                    <div class="candle">
+                      <div class="wick"></div>
+                      <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                      <div class="wick"></div>
+                      <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                      <div class="wick"></div>
+                      <div class="flame"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button id="blow-btn" class="primary-btn">
+                Blow the Candles
+              </button>
+              <p id="make-wish-msg" class="helper-text hidden">
+                Make a wish in your heart as the candles go out ✨
+              </p>
+            </div>
+          </section>
+
+          <!-- Screen 3: Wish Input -->
+          <section class="screen" data-screen="2">
+            <div class="screen-inner">
+              <h2 class="screen-title">✨ Make Your Birthday Wish ✨</h2>
+              <p class="screen-description">
+                Write your birthday wish in the form below and share your heart’s desire.
+              </p>
+              <div class="wish-iframe-wrapper">
+                <iframe
+                  class="wish-iframe"
+                  src="https://forms.gle/gt9H8gJmecYcor3v9"
+                  width="100%"
+                  height="420"
+                  frameborder="0"
+                  marginheight="0"
+                  marginwidth="0"
+                >
+                  Loading…
+                </iframe>
+              </div>
+              <p id="wish-guard-text" class="helper-text">
+                Please send your wish in the form above, then tap “Continue” to go on.
+              </p>
+              <button id="wish-continue-btn" class="primary-btn wish-continue-btn">
+                Continue Celebration
+              </button>
+            </div>
+          </section>
+
+          <!-- Screen 4: Gift Surprise -->
+          <section class="screen" data-screen="3">
+            <div class="screen-inner">
+              <h2 class="screen-title">A Little Gift for You</h2>
+              <p class="screen-description">
+                Tap the gift box to reveal a sweet surprise.
+              </p>
+              <div class="gift-wrapper">
+                <div id="gift-box" class="gift-box">
+                  <div class="gift-lid"></div>
+                  <div class="gift-body"></div>
+                  <div class="gift-ribbon-vertical"></div>
+                  <div class="gift-ribbon-horizontal"></div>
+                </div>
+              </div>
+              <p id="gift-message" class="helper-text hidden">
+                You are more amazing than you know, more loved than you realize,
+                and more deserving of happiness than words can say. 💖
+              </p>
+            </div>
+          </section>
+
+          <!-- Screen 5: Final Message -->
+          <section class="screen" data-screen="4">
+            <div class="screen-inner final-screen">
+              <h2 class="final-title">
+                🎆 Happy Birthday! 🎆
+              </h2>
+              <p class="final-message">
+                May all your dreams come true.
+              </p>
+              <p class="screen-description">
+                Fireworks will keep celebrating you for as long as you stay here.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="nav-footer">
+          <div class="nav-buttons">
+            <button id="back-btn" class="secondary-btn" disabled>
+              Back
+            </button>
+            <button id="next-btn" class="secondary-btn">
+              Next
+            </button>
+          </div>
+          <div class="dots-indicator" aria-hidden="true">
+            <span class="dot dot-active" data-dot="0"></span>
+            <span class="dot" data-dot="1"></span>
+            <span class="dot" data-dot="2"></span>
+            <span class="dot" data-dot="3"></span>
+            <span class="dot" data-dot="4"></span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Confetti overlay reused for multiple interactions -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
